@@ -1,37 +1,39 @@
 name:ML CI
 
 on:
-  push:
-    branches:[main]
-  pull_request:
+ push:
+  branches: [main]
+ pull_request:
+  branches: [main]
 
 jobs:
-  build-and-train:
-     runs-on: ubuntu-latest
-     steps:
-        - name: Get the code
-          uses: actions/checkout@v4
+ build-and-train:
+  runs-on: ubuntu-latest
 
-        - name: Install Python
-          uses: actions/setup-python@v5
-          with:
-            python-version: "3.11"
-            cache: pip
+  steps:
+   -name: Get the code
+     uses: actions/checkout@v4
 
-        - name: Install dependies
-          run: pip install -r requirements.txt
+   -name: Install Python
+    uses: actions/setup-python@v5
+    with:
+     python-version: "3.11"
+     cache: pip
 
-        - name: Create dataset
-          run: python src/make_dataset.py
+     - name: Install dependies
+      run: pip install -r requirements.txt
 
-        - name: Preprocess data
-          run: python src/preprocess.py
+      - name: Create dataset
+      run: python src/make_dataset.py
 
-        - name: Train model
-          run: python src/train.py
+      - name: Preprocess data
+      run: python src/preprocess.py
 
-        - name: Save model as a downloadable artifact
-          uses: actions/upload-artifact@v4
-          with:
-            name: trained-model
-            path: models/
+      - name: Train model
+      run: python src/train.py
+
+      - name: Save model as a downloadable artifact
+      uses: actions/upload-artifact@v4
+      with:
+      name: trained-model
+      path: models/

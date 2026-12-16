@@ -1,0 +1,11 @@
+image: python:3.11 
+stages: [train] 
+train-model: 
+  stage: train 
+  script: 
+    - pip install -r requirements.txt 
+    - python src/make_dataset.py 
+    - python src/preprocess.py 
+    - python src/train.py 
+artifacts: 
+  paths:[models/] 

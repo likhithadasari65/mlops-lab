@@ -1,0 +1,37 @@
+name:ML CI
+
+on:
+  push:
+    branches:
+  pull_request:
+
+jobs:
+  build-and-train:
+     runs-on: unbuntu-latest
+     steps:
+        - name: Get code
+          uses: actions/checkout@v4
+
+        - name: Install python
+          uses: actions/setup-python@v5
+          with:
+            python-version: "3.11"
+            cache: pip
+
+        - name: Install dependies
+          run: pip install -r requirements.txt
+
+        - name: Create dataset
+          run: pip install -r requirements.txt
+
+        - name: preprocess data
+          run: python src/preprocess.py
+
+        - name: Train model
+          run: python src/train.py
+
+        - name: Save model as a downloadable artifact
+          uses: actions/upload-artifact@v4
+          with:
+            name: trained-model
+            path: models/
